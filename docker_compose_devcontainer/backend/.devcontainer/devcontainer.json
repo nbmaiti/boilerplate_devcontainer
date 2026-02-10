@@ -1,0 +1,18 @@
+{
+  "name": "backend-dev",
+  "image": "golang:1.21",
+  "workspaceFolder": "/workspace/backend",
+  "remoteUser": "root",
+  "runArgs": ["--network=host"],
+  "mounts": [
+    "source=${localWorkspaceFolder}/backend,target=/workspace/backend,type=bind"
+  ],
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "go.toolsManagement.autoUpdate": true
+      }
+    }
+  },
+  "postCreateCommand": "bash /workspace/backend/.devcontainer/post-create.sh"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "db-dev",
+  "image": "mysql:8.0",
+  "workspaceFolder": "/workspace/db",
+  "remoteUser": "root",
+  "runArgs": ["--network=host"],
+  "mounts": [
+    "source=${localWorkspaceFolder}/db,target=/workspace/db,type=bind",
+    "source=${localWorkspaceFolder}/db/init.sql,target=/docker-entrypoint-initdb.d/init.sql,type=bind"
+  ],
+  "containerEnv": {
+    "MYSQL_ROOT_PASSWORD": "password",
+    "MYSQL_DATABASE": "testdb"
+  },
+  "postCreateCommand": "bash /workspace/db/.devcontainer/post-create.sh"
+}
