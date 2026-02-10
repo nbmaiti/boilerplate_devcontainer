@@ -1,0 +1,31 @@
+{
+  "name": "Go Hello World",
+  "image": "mcr.microsoft.com/devcontainers/go:1.24",
+
+  "remoteEnv": {
+    "HTTP_PROXY": "${localEnv:http_proxy}",
+    "HTTPS_PROXY": "${localEnv:https_proxy}",
+    "NO_PROXY": "${localEnv:no_proxy}",
+    "http_proxy": "${localEnv:http_proxy}",
+    "https_proxy": "${localEnv:https_proxy}",
+    "no_proxy": "${localEnv:no_proxy}"
+  },
+  "containerEnv": {
+    "HTTP_PROXY": "${localEnv:http_proxy}",
+    "HTTPS_PROXY": "${localEnv:https_proxy}",
+    "NO_PROXY": "${localEnv:no_proxy}",
+    "http_proxy": "${localEnv:http_proxy}",
+    "https_proxy": "${localEnv:https_proxy}",
+    "no_proxy": "${localEnv:no_proxy}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.Go"
+      ]
+    }
+  },
+  "initializeCommand": "printf \"\\033[38;5;45m[devcontainer] initialize (host) running\\n\" && pwd && printf \"\\033[38;5;45m$ go version\\n\" && command -v go >/dev/null 2>&1 && go version || echo 'go: not installed on host (ok)' && printf \"\\033[0m\"",
+  "postCreateCommand": "sed -i 's/\\r$//' .devcontainer/post-create.sh && /bin/bash .devcontainer/post-create.sh",
+  "remoteUser": "vscode"
+}
